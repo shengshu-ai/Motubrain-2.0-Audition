@@ -1,0 +1,242 @@
+profile_id: dual_arm_mbdf
+version: '1'
+input:
+  source_format: mbdf
+params:
+  FMT-001:
+    required_sources: [data, cam_high, cam_left_wrist, cam_right_wrist]
+  FMT-006:
+    signals: [qpos, qpos_left, qpos_right, gripper_left, gripper_right, qpos_torso, qpos_head, chassis, endpose_left, endpose_right]
+  FMT-008:
+    reference_signal: qpos
+  CAM-001:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+    distortion_bounds:
+      opencv_brown_conrady:
+        max_abs:
+        - 0.11
+        - 0.15
+        - 0.0015
+        - 0.0018
+        - 0.06
+  CAM-002:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  CAM-003:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  FMT-018:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  FMT-019:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  FMT-022:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  FMT-023:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  FMT-024:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  VID-002:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  EXT-014:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  EXT-015:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  EXT-019:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  FMT-012:
+    master_stream: state
+    tolerance_ms: {video_cam_high: 50.0, video_cam_left_wrist: 50.0, video_cam_right_wrist: 50.0}
+  EXT-040:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  EXT-043:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  EXT-044:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  EXT-055:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+    fps: 30.0
+  EXT-062:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  FMT-025:
+    instruction_keys: &id001
+    - coarse_en
+    - medium_en
+    - fine_en
+  FMT-026:
+    instruction_keys: *id001
+  FMT-027:
+    instruction_keys: *id001
+  FMT-029:
+    instruction_keys: *id001
+    reference_camera: cam_high
+  FMT-030:
+    instruction_keys: *id001
+    reference_camera: cam_high
+  FMT-031:
+    instruction_keys: *id001
+    reference_camera: cam_high
+  FMT-032:
+    instruction_keys: *id001
+  FMT-007:
+    signals: &id002
+    - endpose_left
+    - endpose_right
+    layout: rot6d
+    timeline_id: state
+  FLT-001:
+    required_signals:
+    - endpose_left
+    - endpose_right
+    - qpos_left
+    - qpos_right
+    - qpos_torso
+    - gripper_left
+    - gripper_right
+    required_cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+    required_videos:
+    - raw_video/cam_high.mp4
+    - raw_video/cam_left_wrist.mp4
+    - raw_video/cam_right_wrist.mp4
+    required_json_files:
+    - instructions.json
+  EXT-022:
+    timeline_id: state
+    signals: [observation.state]
+  FLT-004:
+    signals:
+    - observation.state
+    infer_signal_scales: true
+    time_mode: nominal
+    fps_nominal: 30.0
+  FLT-007:
+    signal: endpose_left
+    max_distance: 2.83
+  EXT-007:
+    channels:
+    - signal: qpos_left
+      kind: joint
+    - signal: qpos_right
+      kind: joint
+    - signal: qpos_torso
+      kind: joint
+    - signal: endpose_left
+      kind: pose
+      layout: xyz_rot6d
+    - signal: endpose_right
+      kind: pose
+      layout: xyz_rot6d
+    fps: 30.0
+  EXT-009:
+    pose_signals: *id002
+    pose_layout: xyz_rot6d
+    fps: 30.0
+  EXT-027:
+    streams:
+    - state
+    - video_cam_high
+    - video_cam_left_wrist
+    - video_cam_right_wrist
+  EXT-053:
+    required_fields:
+    - filter.json:episode_id
+    - instructions.json:coarse_en
+    - instructions.json:medium_en
+    - instructions.json:fine_en
+  EXT-054:
+    required_assets:
+    - state.pt
+    - camera.pt
+    - meta.json
+    - instructions.json
+    - raw_video/cam_high.mp4
+    - raw_video/cam_left_wrist.mp4
+    - raw_video/cam_right_wrist.mp4
+  TASK-001:
+    json_file: instructions.json
+    json_key: coarse_en
+  BIZ-INSTRUCTION-SLICE-MASK:
+    caption_key: fine_en
+    reference_signal: endpose_left
+  EXT-006:
+    fps: 30.0
+  EXT-008:
+    fps: 30.0
+  FMT-005:
+    segments_json: instructions.json
+    segments_key: fine_en
+    inclusive_end: true
+  FMT-013:
+    signals:
+    - action
+    supported_action_dimensions:
+    - 25
+  EXT-020:
+    task_key: coarse_en
+    subtask_key: fine_en
+description: Frame-aligned dual-arm MBDF with a 30 Hz state grid and next-state action
+  targets.
+native_mbdf:
+  action_channels:
+  - qpos_left
+  - gripper_left
+  - qpos_right
+  - gripper_right
+  - qpos_torso
+  - qpos_head
+  - chassis
+  state_reference: qpos
+  state_fps: 30
+  video_pts: true
+  intrinsic_model: pinhole

@@ -1,0 +1,55 @@
+# The 40 bundled checks from appendix A.
+#
+# Default parameters use generic asset names (cam_high, endpose_left,
+# qpos_left, gripper_left, action, state). Bind them to a dataset with
+# a profile or override them through the `params` argument of
+# `audition.inspect`.
+#
+# Instances marked `required: false` are reported but do not affect
+# the overall status of an episode.
+plan_id: suite-base
+version: "1.0.0"
+purpose: quality_gate
+converters: {}
+convert_params: {}
+operators:
+  - {instance_id: cfg-001, operator_id: CFG-001}
+  - {instance_id: cfg-002, operator_id: CFG-002}
+  - {instance_id: cfg-003, operator_id: CFG-003}
+  - {instance_id: fmt-001, operator_id: FMT-001, params: {required_sources: [video]}}
+  - {instance_id: fmt-002, operator_id: FMT-002}
+  - {instance_id: fmt-006, operator_id: FMT-006}
+  - {instance_id: fmt-008, operator_id: FMT-008}
+  - {instance_id: fmt-005, operator_id: FMT-005}
+  - {instance_id: fmt-009, operator_id: FMT-009, params: {master_stream: state}}
+  - {instance_id: fmt-010, operator_id: FMT-010}
+  - {instance_id: fmt-011, operator_id: FMT-011, params: {master_stream: state}}
+  - {instance_id: fmt-012, operator_id: FMT-012, params: {master_stream: state, tolerance_ms: {video_cam_high: 50.0}}}
+  - {instance_id: fmt-007, operator_id: FMT-007, params: {signals: [endpose_left, endpose_right]}}
+  - {instance_id: fmt-013, operator_id: FMT-013, params: {signals: [action]}}
+  - {instance_id: fmt-014, operator_id: FMT-014, params: {action_keys: [action]}}
+  - {instance_id: fmt-018, operator_id: FMT-018, params: {cameras: [cam_high]}}
+  - {instance_id: fmt-019, operator_id: FMT-019, params: {cameras: [cam_high]}}
+  - {instance_id: fmt-022, operator_id: FMT-022, params: {cameras: [cam_high]}}
+  - {instance_id: fmt-023, operator_id: FMT-023, params: {cameras: [cam_high]}}
+  - {instance_id: fmt-024, operator_id: FMT-024, params: {cameras: [cam_high]}}
+  - {instance_id: vid-002, operator_id: VID-002, params: {cameras: [cam_high]}}
+  - {instance_id: fmt-025, operator_id: FMT-025, required: false}
+  - {instance_id: fmt-026, operator_id: FMT-026, required: false}
+  - {instance_id: fmt-027, operator_id: FMT-027, required: false}
+  - {instance_id: fmt-029, operator_id: FMT-029, required: false}
+  - {instance_id: fmt-030, operator_id: FMT-030, required: false}
+  - {instance_id: fmt-031, operator_id: FMT-031, required: false}
+  - {instance_id: fmt-032, operator_id: FMT-032, required: false}
+  - {instance_id: fmt-017, operator_id: FMT-017}
+  - {instance_id: fmt-034, operator_id: FMT-034}
+  - {instance_id: flt-001, operator_id: FLT-001}
+  - {instance_id: flt-002, operator_id: FLT-002, params: {camera: cam_high}}
+  - {instance_id: flt-004, operator_id: FLT-004}
+  - {instance_id: flt-007, operator_id: FLT-007}
+  - {instance_id: cam-001, operator_id: CAM-001, params: {cameras: [cam_high]}}
+  - {instance_id: cam-002, operator_id: CAM-002, params: {cameras: [cam_high]}}
+  - {instance_id: cam-003, operator_id: CAM-003, params: {cameras: [cam_high]}}
+  - {instance_id: task-001, operator_id: TASK-001}
+  - {instance_id: biz-instruction-slice-mask, operator_id: BIZ-INSTRUCTION-SLICE-MASK, params: {reference_signal: endpose_left, masked_instructions: [idle]}}
+  - {instance_id: biz-xyz-distribution, operator_id: BIZ-XYZ-DISTRIBUTION, params: {signals: [endpose_left, endpose_right]}}

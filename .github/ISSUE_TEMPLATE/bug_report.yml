@@ -1,0 +1,63 @@
+name: Bug report
+description: Report a defect in audition
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. Remove private dataset content,
+        credentials, and machine-specific paths before submitting.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the defect and its impact on the inspection.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Commands, input format, and the smallest dataset or fixture that shows the problem.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: input
+    attributes:
+      label: Input format
+      options:
+        - LeRobot v2.x
+        - LeRobot v3.0
+        - MCAP
+        - MBDF
+        - Other
+  - type: textarea
+    id: report
+    attributes:
+      label: Relevant report excerpt
+      description: Remove dataset names, paths, and credentials before pasting.
+      render: json
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I removed private data, credentials, and machine-specific paths.
+          required: true
+        - label: I searched existing issues for the same problem.
+          required: true

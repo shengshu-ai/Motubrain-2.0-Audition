@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use Motubrain-2.0-Audition or the World Model Data Quality Specification (WM-DQ-2026-001) in your research, please cite this software and the accompanying references below."
+type: software
+title: "Motubrain-2.0-Audition: Data Quality Operators for Embodied AI and World-Action Models"
+abstract: "Open-source data quality inspection toolkit providing 60 automated quality operators (69 implementations) and a bilingual embodied data quality specification (WM-DQ-2026-001) for LeRobot v2/v3, MCAP, and Motubrain Data Format (MBDF) datasets."
+version: "0.1.0"
+date-released: 2026-11-26
+license: CC-BY-NC-SA-4.0
+repository-code: "https://github.com/shengshu-ai/Motubrain-2.0-Audition"
+url: "https://shengshu-ai.github.io/Motubrain-2-data/#/data-strength"
+authors:
+  - name: "Motubrain Team"
+    website: "https://www.motubrain.com/"
+contact:
+  - name: "Motubrain Team"
+    email: "motubrain@shengshu.ai"
+    website: "https://www.motubrain.com/"
+keywords:
+  - embodied-ai
+  - world-action-model
+  - world-model
+  - data-quality
+  - quality-control
+  - lerobot
+  - mcap
+  - mbdf
+  - motubrain
+references:
+  - type: report
+    title: "Motubrain 2.0: An Agentic World Action Model with Aligned and Scaled Data"
+    authors:
+      - name: "Motubrain Team"
+    institution:
+      name: "Shengshu Technology"
+    year: 2026
+    url: "https://www.motubrain.com/assets/motubrain-2-tech-report.pdf"
+  - type: standard
+    title: "Specification for High-Quality Embodied Data for World Models"
+    number: "WM-DQ-2026-001"
+    version: "V2.11"
+    authors:
+      - name: "Motubrain Team"
+    institution:
+      name: "Shengshu Technology"
+    year: 2026
+    url: "https://github.com/shengshu-ai/Motubrain-2.0-Audition/blob/main/docs/world_model_data_quality_specification.en.md"

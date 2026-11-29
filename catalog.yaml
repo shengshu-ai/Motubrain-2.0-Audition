@@ -1,0 +1,850 @@
+schema_version: '2.0'
+operators:
+- operator_id: BIZ-INSTRUCTION-SLICE-MASK
+  name: Instruction segment sampling exclusion mask
+  spec_section: A.8
+  related_spec_ids:
+  - FMT-030
+  module: audition.operators.biz_instruction_slice_mask.check:InstructionSliceMaskCheck
+  variant_id: mbdf
+  version: 0.1.0
+  entry_point: biz_instruction_slice_mask
+  implementation: audition.operators.biz_instruction_slice_mask.check:InstructionSliceMaskCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: BIZ-XYZ-DISTRIBUTION
+  name: End-effector position distribution audit
+  spec_section: A.8
+  related_spec_ids:
+  - FLT-007
+  module: audition.operators.biz_xyz_distribution.check:XyzDistributionCheck
+  variant_id: mbdf
+  version: 0.2.0
+  entry_point: biz_xyz_distribution
+  implementation: audition.operators.biz_xyz_distribution.check:XyzDistributionCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: CAM-001
+  name: Camera intrinsic validity check
+  spec_section: A.4
+  module: audition.operators.cam_intrinsics.check:CameraIntrinsicValidityCheck
+  variant_id: mbdf
+  version: 0.3.1
+  entry_point: cam001
+  implementation: audition.operators.cam_intrinsics.check:CameraIntrinsicValidityCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: CAM-002
+  name: Camera field-of-view check
+  spec_section: A.4
+  module: audition.operators.cam_geometry.cam002:CameraFovCheck
+  variant_id: mbdf
+  version: 0.3.0
+  entry_point: cam002
+  implementation: audition.operators.cam_geometry.cam002:CameraFovCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: CAM-003
+  name: Camera extrinsic validity check
+  spec_section: A.4
+  module: audition.operators.cam_geometry.cam003:CameraExtrinsicValidityCheck
+  variant_id: mbdf
+  version: 0.3.0
+  entry_point: cam003
+  implementation: audition.operators.cam_geometry.cam003:CameraExtrinsicValidityCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: CFG-001
+  name: Concurrency and cache runtime parameter assertions
+  spec_section: A.7
+  module: audition.operators.cfg.cfg001:ConcurrencyCacheParamCheck
+  variant_id: default
+  version: 0.2.0
+  entry_point: cfg001
+  implementation: audition.operators.cfg.cfg001:ConcurrencyCacheParamCheck
+  formats:
+  - mbdf
+  - mcap
+  - lerobot
+  scope: run
+  stage: post_convert
+- operator_id: CFG-002
+  name: Configuration reference and object type integrity
+  spec_section: A.7
+  module: audition.operators.cfg.cfg002:ConfigReferenceTypeCheck
+  variant_id: default
+  version: 0.4.0
+  entry_point: cfg002
+  implementation: audition.operators.cfg.cfg002:ConfigReferenceTypeCheck
+  formats:
+  - mbdf
+  - mcap
+  - lerobot
+  scope: run
+  stage: post_convert
+- operator_id: CFG-003
+  name: Input location configuration and format parsing support
+  spec_section: A.7
+  module: audition.operators.cfg.cfg003:SourceLocationFormatCheck
+  variant_id: default
+  version: 0.3.1
+  entry_point: cfg003
+  implementation: audition.operators.cfg.cfg003:SourceLocationFormatCheck
+  formats:
+  - mbdf
+  - mcap
+  - lerobot
+  scope: run
+  stage: post_convert
+- operator_id: EXT-006
+  name: Missing gripper opening records
+  spec_section: B.2
+  module: audition.operators.ext_motion.ext006:GripperRecordingMissingCheck
+  data_kinds:
+  - robot
+  - umi
+  variant_id: mbdf
+  version: 0.2.0
+  entry_point: ext006
+  implementation: audition.operators.ext_motion.ext006:GripperRecordingMissingCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: EXT-007
+  name: Motion signal velocity/acceleration anomalies and spike patterns
+  spec_section: B.2
+  module: audition.operators.ext_motion.ext007:MotionDerivativeCheck
+  variant_id: mbdf
+  version: 0.3.0
+  entry_point: ext007
+  implementation: audition.operators.ext_motion.ext007:MotionDerivativeCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: EXT-008
+  name: Gripper opening spikes and range anomalies
+  spec_section: B.2
+  module: audition.operators.ext_motion.ext008:GripperSpikeRangeCheck
+  data_kinds:
+  - robot
+  - umi
+  variant_id: mbdf
+  version: 0.4.0
+  entry_point: ext008
+  implementation: audition.operators.ext_motion.ext008:GripperSpikeRangeCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: EXT-009
+  name: End-effector motion envelope violations
+  spec_section: B.2
+  module: audition.operators.ext_motion.ext009:EndEffectorEnvelopeCheck
+  variant_id: mbdf
+  version: 0.4.1
+  entry_point: ext009
+  implementation: audition.operators.ext_motion.ext009:EndEffectorEnvelopeCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: EXT-014
+  name: Consecutive repeated video frames
+  spec_section: B.3
+  module: audition.operators.ext_video.ext014_freeze:VideoFreezeCheck
+  variant_id: mbdf
+  version: 0.2.0
+  entry_point: ext014
+  implementation: audition.operators.ext_video.ext014_freeze:VideoFreezeCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: EXT-015
+  name: Nominal frame rate and actual visual cadence mismatch
+  spec_section: B.3
+  module: audition.operators.ext_video.ext015_cadence:FrameCadenceCheck
+  variant_id: mbdf
+  version: 0.2.0
+  entry_point: ext015
+  implementation: audition.operators.ext_video.ext015_cadence:FrameCadenceCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: EXT-019
+  name: Continuous low-visibility exposure intervals
+  spec_section: B.3
+  module: audition.operators.ext_video.ext019_low_visibility:LowVisibilityRunCheck
+  variant_id: mbdf
+  version: 0.2.0
+  entry_point: ext019
+  implementation: audition.operators.ext_video.ext019_low_visibility:LowVisibilityRunCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: EXT-020
+  name: Task text adaptation contract
+  spec_section: B.4
+  module: audition.operators.ext_task.ext020:TaskTextContractCheck
+  variant_id: mbdf
+  version: 0.2.0
+  entry_point: ext020
+  implementation: audition.operators.ext_task.ext020:TaskTextContractCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: EXT-022
+  name: Excessive idle prefix/suffix
+  spec_section: B.5
+  module: audition.operators.ext_task.ext022:IdleBoundaryCheck
+  variant_id: mbdf
+  version: 0.4.0
+  entry_point: ext022
+  implementation: audition.operators.ext_task.ext022:IdleBoundaryCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: EXT-026
+  name: Actual signal frequency check
+  spec_section: B.1
+  module: audition.operators.ext_timeline.ext026:ActualSamplingFrequencyCheck
+  variant_id: mbdf
+  version: 0.3.0
+  entry_point: ext026
+  implementation: audition.operators.ext_timeline.ext026:ActualSamplingFrequencyCheck
+  formats:
+  - '*'
+  scope: episode
+  stage: post_convert
+- operator_id: EXT-027
+  name: Multi-stream time coverage and start offset
+  spec_section: B.1
+  module: audition.operators.ext_timeline.ext027:MultiStreamCoverageCheck
+  variant_id: mbdf
+  version: 0.3.0
+  entry_point: ext027
+  implementation: audition.operators.ext_timeline.ext027:MultiStreamCoverageCheck
+  formats:
+  - '*'
+  scope: episode
+  stage: post_convert
+- operator_id: EXT-030
+  name: Full finiteness scan of valid values
+  spec_section: B.2
+  module: audition.operators.ext_numeric.check:FullSignalFinitenessCheck
+  variant_id: mbdf
+  version: 0.3.0
+  entry_point: ext030
+  implementation: audition.operators.ext_numeric.check:FullSignalFinitenessCheck
+  formats:
+  - '*'
+  scope: episode
+  stage: post_convert
+- operator_id: EXT-040
+  name: Brightness range check
+  spec_section: B.3
+  module: audition.operators.ext_video.ext040_brightness:BrightnessRangeCheck
+  variant_id: mbdf
+  version: 0.2.0
+  entry_point: ext040
+  implementation: audition.operators.ext_video.ext040_brightness:BrightnessRangeCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: EXT-043
+  name: Flicker and color cast check
+  spec_section: B.3
+  module: audition.operators.ext_video.ext043_flicker_color:FlickerColorCastCheck
+  variant_id: mbdf
+  version: 0.2.0
+  entry_point: ext043
+  implementation: audition.operators.ext_video.ext043_flicker_color:FlickerColorCastCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: EXT-044
+  name: Encoded bitrate and file size plausibility
+  spec_section: B.3
+  module: audition.operators.ext_video.ext044_bitrate:BitrateVolumeCheck
+  variant_id: mbdf
+  version: 0.2.0
+  entry_point: ext044
+  implementation: audition.operators.ext_video.ext044_bitrate:BitrateVolumeCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: EXT-050
+  name: MBDF episode container integrity
+  spec_section: B.6
+  module: audition.operators.fmt_structure.mbdf:ContainerCheck
+  variant_id: mbdf
+  version: 0.1.0
+  entry_point: ext050-mbdf
+  implementation: audition.operators.fmt_structure.mbdf:ContainerCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: EXT-050
+  name: LeRobot container integrity check (LeRobot source-format variant)
+  spec_section: B.6
+  module: audition.operators.fmt_lerobot.ext050:LerobotContainerIntegrityCheck
+  variant_id: lerobot
+  version: 0.2.1
+  entry_point: ext050-lerobot
+  implementation: audition.operators.fmt_lerobot.ext050:LerobotContainerIntegrityCheck
+  formats:
+  - lerobot
+  scope: episode
+  stage: pre_convert
+- operator_id: EXT-050
+  name: MCAP container integrity check
+  spec_section: B.6
+  module: audition.operators.ext_container.check:McapContainerIntegrityCheck
+  variant_id: mcap
+  version: 0.2.0
+  entry_point: ext050
+  implementation: audition.operators.ext_container.check:McapContainerIntegrityCheck
+  formats:
+  - mcap
+  scope: episode
+  stage: pre_convert
+- operator_id: EXT-053
+  name: Metadata field completeness
+  spec_section: B.6
+  module: audition.operators.ext_structure.ext053:MetadataFieldCompletenessCheck
+  variant_id: mbdf
+  version: 0.2.0
+  entry_point: ext053
+  implementation: audition.operators.ext_structure.ext053:MetadataFieldCompletenessCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: EXT-054
+  name: Required asset manifest completeness
+  spec_section: B.6
+  module: audition.operators.ext_structure.ext054:RequiredAssetManifestCheck
+  variant_id: mbdf
+  version: 0.2.0
+  entry_point: ext054
+  implementation: audition.operators.ext_structure.ext054:RequiredAssetManifestCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: EXT-055
+  name: Capture baseline compliance
+  spec_section: B.6
+  module: audition.operators.ext_structure.ext055:CaptureBaselineCheck
+  variant_id: mbdf
+  version: 0.2.0
+  entry_point: ext055
+  implementation: audition.operators.ext_structure.ext055:CaptureBaselineCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: EXT-062
+  name: Resolution and declaration consistency
+  spec_section: B.7
+  module: audition.operators.ext_camera.ext062:ResolutionConsistencyCheck
+  variant_id: mbdf
+  version: 0.3.0
+  entry_point: ext062
+  implementation: audition.operators.ext_camera.ext062:ResolutionConsistencyCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FLT-001
+  name: Asset integrity check
+  spec_section: A.1
+  module: audition.operators.flt_assets.check:AssetIntegrityCheck
+  variant_id: mbdf
+  version: 0.2.0
+  entry_point: flt001
+  implementation: audition.operators.flt_assets.check:AssetIntegrityCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FLT-002
+  name: Video length and signal alignment check
+  spec_section: A.2
+  module: audition.operators.flt_video.flt002_video_length_match:VideoLengthMatchCheck
+  variant_id: mbdf
+  version: 0.2.0
+  entry_point: flt002
+  implementation: audition.operators.flt_video.flt002_video_length_match:VideoLengthMatchCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FLT-004
+  name: Static joint frame detection
+  spec_section: A.3
+  module: audition.operators.flt_motion.flt004:StaticFramesCheck
+  variant_id: mbdf
+  version: 0.3.0
+  entry_point: flt004
+  implementation: audition.operators.flt_motion.flt004:StaticFramesCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FLT-007
+  name: Camera origin distance check
+  spec_section: A.3
+  module: audition.operators.flt_motion.flt007:CameraOriginDistanceCheck
+  variant_id: mbdf
+  version: 0.3.0
+  entry_point: flt007
+  implementation: audition.operators.flt_motion.flt007:CameraOriginDistanceCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FMT-001
+  name: Required MBDF source presence
+  spec_section: A.1
+  module: audition.operators.fmt_structure.mbdf:SourceMatchCheck
+  variant_id: mbdf
+  version: 0.1.0
+  entry_point: fmt001-mbdf
+  implementation: audition.operators.fmt_structure.mbdf:SourceMatchCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FMT-001
+  name: Metadata and required source matching completeness (LeRobot source-format
+    variant)
+  spec_section: A.1
+  module: audition.operators.fmt_lerobot.fmt001:LerobotSourceMatchCheck
+  variant_id: lerobot
+  version: 0.2.1
+  entry_point: fmt001-lerobot
+  implementation: audition.operators.fmt_lerobot.fmt001:LerobotSourceMatchCheck
+  formats:
+  - lerobot
+  scope: episode
+  stage: pre_convert
+- operator_id: FMT-001
+  name: Metadata and required source matching completeness
+  spec_section: A.1
+  module: audition.operators.fmt_structure.fmt001:MetadataSourceMatchCheck
+  variant_id: source
+  version: 0.1.0
+  entry_point: fmt001
+  implementation: audition.operators.fmt_structure.fmt001:MetadataSourceMatchCheck
+  formats:
+  - mcap
+  scope: episode
+  stage: pre_convert
+- operator_id: FMT-002
+  name: Episode matching uniqueness and group binding
+  spec_section: A.1
+  module: audition.operators.fmt_structure.fmt002:EpisodeMatchUniquenessCheck
+  variant_id: manifest
+  version: 0.1.0
+  entry_point: fmt002
+  implementation: audition.operators.fmt_structure.fmt002:EpisodeMatchUniquenessCheck
+  formats:
+  - mbdf
+  - mcap
+  - lerobot
+  scope: run
+  stage: pre_convert
+- operator_id: FMT-005
+  name: Segment reference axis and interval validity
+  spec_section: A.2
+  module: audition.operators.fmt_timeline.fmt005:SegmentIntervalValidityCheck
+  variant_id: mbdf
+  version: 0.1.0
+  entry_point: fmt005
+  implementation: audition.operators.fmt_timeline.fmt005:SegmentIntervalValidityCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FMT-006
+  name: Shared MBDF signal frame-axis consistency
+  spec_section: A.1
+  module: audition.operators.fmt_structure.mbdf:FrameAxisCheck
+  variant_id: mbdf
+  version: 0.1.0
+  entry_point: fmt006-mbdf
+  implementation: audition.operators.fmt_structure.mbdf:FrameAxisCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FMT-006
+  name: Within-group source lengths, table row counts, and stacked shapes (LeRobot
+    source-format variant)
+  spec_section: A.1
+  module: audition.operators.fmt_lerobot.fmt006:LerobotLengthShapeCheck
+  variant_id: lerobot
+  version: 0.2.1
+  entry_point: fmt006-lerobot
+  implementation: audition.operators.fmt_lerobot.fmt006:LerobotLengthShapeCheck
+  formats:
+  - lerobot
+  scope: episode
+  stage: pre_convert
+- operator_id: FMT-006
+  name: Within-group source lengths, table row counts, and stacked shapes
+  spec_section: A.1
+  module: audition.operators.fmt_structure.fmt006:SourceLengthShapeCheck
+  variant_id: source
+  version: 0.1.0
+  entry_point: fmt006
+  implementation: audition.operators.fmt_structure.fmt006:SourceLengthShapeCheck
+  formats:
+  - mcap
+  scope: episode
+  stage: pre_convert
+- operator_id: FMT-007
+  name: Raw pose shape and timeline
+  spec_section: A.3
+  module: audition.operators.fmt_action.fmt007:RawPoseShapeTimelineCheck
+  variant_id: mbdf
+  version: 0.3.0
+  entry_point: fmt007
+  implementation: audition.operators.fmt_action.fmt007:RawPoseShapeTimelineCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FMT-008
+  name: Encoded MBDF video packet integrity
+  spec_section: A.1
+  module: audition.operators.fmt_structure.mbdf:VideoPacketCheck
+  variant_id: mbdf
+  version: 0.1.0
+  entry_point: fmt008-mbdf
+  implementation: audition.operators.fmt_structure.mbdf:VideoPacketCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FMT-008
+  name: Encoded video frame information completeness (LeRobot source-format variant)
+  spec_section: A.1
+  module: audition.operators.fmt_lerobot.fmt008:LerobotVideoPacketCheck
+  variant_id: lerobot
+  version: 0.2.1
+  entry_point: fmt008-lerobot
+  implementation: audition.operators.fmt_lerobot.fmt008:LerobotVideoPacketCheck
+  formats:
+  - lerobot
+  scope: episode
+  stage: pre_convert
+- operator_id: FMT-008
+  name: Encoded video frame information completeness
+  spec_section: A.1
+  module: audition.operators.fmt_structure.fmt008:EncodedVideoPacketCheck
+  variant_id: source
+  version: 0.1.0
+  entry_point: fmt008
+  implementation: audition.operators.fmt_structure.fmt008:EncodedVideoPacketCheck
+  formats:
+  - mcap
+  scope: episode
+  stage: pre_convert
+- operator_id: FMT-009
+  name: Timestamp alignment input completeness
+  spec_section: A.2
+  module: audition.operators.fmt_timeline.fmt009:TimestampAlignmentInputCheck
+  variant_id: mbdf
+  version: 0.1.0
+  entry_point: fmt009
+  implementation: audition.operators.fmt_timeline.fmt009:TimestampAlignmentInputCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FMT-010
+  name: Timestamp sequence validity
+  spec_section: A.2
+  module: audition.operators.fmt_timeline.fmt010:TimestampMonotonicityCheck
+  variant_id: mbdf
+  version: 0.1.0
+  entry_point: fmt010
+  implementation: audition.operators.fmt_timeline.fmt010:TimestampMonotonicityCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FMT-010
+  name: Timestamp sequence validity (LeRobot source-format variant)
+  spec_section: A.2
+  module: audition.operators.fmt_lerobot.fmt010:LerobotTimestampMonotonicityCheck
+  variant_id: lerobot
+  version: 0.2.0
+  entry_point: fmt010-lerobot
+  implementation: audition.operators.fmt_lerobot.fmt010:LerobotTimestampMonotonicityCheck
+  formats:
+  - lerobot
+  scope: episode
+  stage: pre_convert
+- operator_id: FMT-011
+  name: Common time range across sources
+  spec_section: A.2
+  module: audition.operators.fmt_timeline.fmt011:MultiSourceCommonTimeRangeCheck
+  variant_id: mbdf
+  version: 0.1.0
+  entry_point: fmt011
+  implementation: audition.operators.fmt_timeline.fmt011:MultiSourceCommonTimeRangeCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FMT-012
+  name: Frame alignment tolerance and interior gaps
+  spec_section: A.2
+  module: audition.operators.fmt_timeline.fmt012:AlignmentToleranceInteriorGapCheck
+  variant_id: mbdf
+  version: 0.1.0
+  entry_point: fmt012
+  implementation: audition.operators.fmt_timeline.fmt012:AlignmentToleranceInteriorGapCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FMT-013
+  name: Interpolated data convertibility
+  spec_section: A.2
+  module: audition.operators.fmt_timeline.fmt013:InterpolationConvertibilityCheck
+  variant_id: mbdf
+  version: 0.1.0
+  entry_point: fmt013
+  implementation: audition.operators.fmt_timeline.fmt013:InterpolationConvertibilityCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FMT-014
+  name: Action source values, indices, and dimensions
+  spec_section: A.3
+  module: audition.operators.fmt_action.fmt014:ActionSourceDimensionCheck
+  variant_id: mbdf
+  version: 0.2.0
+  entry_point: fmt014
+  implementation: audition.operators.fmt_action.fmt014:ActionSourceDimensionCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FMT-017
+  name: PT output key uniqueness and reserved paths
+  spec_section: A.1
+  module: audition.operators.fmt_artifact.fmt017:PtKeyUniquenessAudit
+  variant_id: mbdf
+  version: 0.1.0
+  entry_point: fmt017
+  implementation: audition.operators.fmt_artifact.fmt017:PtKeyUniquenessAudit
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FMT-018
+  name: Camera intrinsic constructibility
+  spec_section: A.4
+  module: audition.operators.fmt_camera.fmt018:IntrinsicConstructibilityCheck
+  variant_id: mbdf
+  version: 0.2.0
+  entry_point: fmt018
+  implementation: audition.operators.fmt_camera.fmt018:IntrinsicConstructibilityCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FMT-019
+  name: Camera extrinsic constructibility and timeline coverage
+  spec_section: A.4
+  module: audition.operators.fmt_camera.fmt019:ExtrinsicConstructibilityCheck
+  variant_id: mbdf
+  version: 0.2.0
+  entry_point: fmt019
+  implementation: audition.operators.fmt_camera.fmt019:ExtrinsicConstructibilityCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FMT-022
+  name: Image transform shape and crop validity
+  spec_section: A.5
+  module: audition.operators.fmt_video.fmt022:ImageTransformCropAudit
+  variant_id: mbdf
+  version: 0.2.0
+  entry_point: fmt022
+  implementation: audition.operators.fmt_video.fmt022:ImageTransformCropAudit
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FMT-023
+  name: Video graph batch and stream EOF consistency
+  spec_section: A.5
+  module: audition.operators.fmt_video.fmt023:VideoGraphEofConsistencyAudit
+  variant_id: mbdf
+  version: 0.2.0
+  entry_point: fmt023
+  implementation: audition.operators.fmt_video.fmt023:VideoGraphEofConsistencyAudit
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FMT-024
+  name: Video output uniqueness, non-emptiness, and frame count alignment
+  spec_section: A.5
+  module: audition.operators.fmt_video.fmt024:VideoArtifactFrameAlignmentAudit
+  variant_id: mbdf
+  version: 0.3.0
+  entry_point: fmt024
+  implementation: audition.operators.fmt_video.fmt024:VideoArtifactFrameAlignmentAudit
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FMT-025
+  name: Instruction list and field structure
+  spec_section: A.6
+  module: audition.operators.fmt_instruction.fmt025:InstructionStructureCheck
+  variant_id: mbdf
+  version: 0.3.0
+  entry_point: fmt025
+  implementation: audition.operators.fmt_instruction.fmt025:InstructionStructureCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FMT-026
+  name: Boundary derivability for multiple instructions
+  spec_section: A.6
+  module: audition.operators.fmt_instruction.fmt026:InstructionBoundaryDeducibilityCheck
+  variant_id: mbdf
+  version: 0.3.0
+  entry_point: fmt026
+  implementation: audition.operators.fmt_instruction.fmt026:InstructionBoundaryDeducibilityCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FMT-027
+  name: Instruction frame field integer convertibility
+  spec_section: A.6
+  module: audition.operators.fmt_instruction.fmt027:InstructionFrameIntegerCastCheck
+  variant_id: mbdf
+  version: 0.3.0
+  entry_point: fmt027
+  implementation: audition.operators.fmt_instruction.fmt027:InstructionFrameIntegerCastCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FMT-029
+  name: Instruction interval ordering
+  spec_section: A.6
+  module: audition.operators.fmt_instruction.fmt029:InstructionIntervalOrderingCheck
+  variant_id: mbdf
+  version: 0.3.0
+  entry_point: fmt029
+  implementation: audition.operators.fmt_instruction.fmt029:InstructionIntervalOrderingCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FMT-030
+  name: Continuous instruction interval coverage
+  spec_section: A.6
+  module: audition.operators.fmt_instruction.fmt030:InstructionContinuousCoverageCheck
+  variant_id: mbdf
+  version: 0.3.0
+  entry_point: fmt030
+  implementation: audition.operators.fmt_instruction.fmt030:InstructionContinuousCoverageCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FMT-031
+  name: Instruction final frame alignment
+  spec_section: A.6
+  module: audition.operators.fmt_instruction.fmt031:InstructionFinalFrameAlignmentCheck
+  variant_id: mbdf
+  version: 0.3.0
+  entry_point: fmt031
+  implementation: audition.operators.fmt_instruction.fmt031:InstructionFinalFrameAlignmentCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FMT-032
+  name: Pre-write instructions.json validation
+  spec_section: A.6
+  module: audition.operators.fmt_instruction.fmt032:InstructionPreWriteValidationCheck
+  variant_id: mbdf
+  version: 0.3.0
+  entry_point: fmt032
+  implementation: audition.operators.fmt_instruction.fmt032:InstructionPreWriteValidationCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: FMT-034
+  name: Existence of local artifacts required for writing
+  spec_section: A.1
+  module: audition.operators.fmt_artifact.fmt034:WrittenArtifactExistenceAudit
+  variant_id: mbdf
+  version: 0.1.0
+  entry_point: fmt034
+  implementation: audition.operators.fmt_artifact.fmt034:WrittenArtifactExistenceAudit
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: TASK-001
+  name: Task text validity check
+  spec_section: A.6
+  module: audition.operators.task.task001:TaskTextValidityCheck
+  variant_id: mbdf
+  version: 0.3.0
+  entry_point: task001
+  implementation: audition.operators.task.task001:TaskTextValidityCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert
+- operator_id: VID-002
+  name: Black and poorly exposed frame ratios
+  spec_section: A.5
+  module: audition.operators.ext_video.vid002_frame_exposure:FrameExposureCheck
+  variant_id: mbdf
+  version: 0.3.0
+  entry_point: vid002
+  implementation: audition.operators.ext_video.vid002_frame_exposure:FrameExposureCheck
+  formats:
+  - mbdf
+  scope: episode
+  stage: post_convert

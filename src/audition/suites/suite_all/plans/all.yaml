@@ -1,0 +1,79 @@
+# All 60 checks shipped in this distribution.
+#
+# Default parameters use generic asset names (cam_high, endpose_left,
+# qpos_left, gripper_left, action, state). Bind them to a dataset with
+# a profile or override them through the `params` argument of
+# `audition.inspect`.
+#
+# The EXT-009 envelope is a +/-5 m sanity bound that catches unit and
+# frame mistakes, not a device workspace; replace it with the workspace of
+# the robot to judge reachability.
+#
+# Instances marked `required: false` are reported but do not affect
+# the overall status of an episode.
+plan_id: suite-all
+version: "1.0.0"
+purpose: quality_gate
+converters: {}
+convert_params: {}
+operators:
+  - {instance_id: cfg-001, operator_id: CFG-001}
+  - {instance_id: cfg-002, operator_id: CFG-002}
+  - {instance_id: cfg-003, operator_id: CFG-003}
+  - {instance_id: fmt-001, operator_id: FMT-001, params: {required_sources: [video]}}
+  - {instance_id: fmt-002, operator_id: FMT-002}
+  - {instance_id: fmt-006, operator_id: FMT-006}
+  - {instance_id: fmt-008, operator_id: FMT-008}
+  - {instance_id: fmt-005, operator_id: FMT-005}
+  - {instance_id: fmt-009, operator_id: FMT-009, params: {master_stream: state}}
+  - {instance_id: fmt-010, operator_id: FMT-010}
+  - {instance_id: fmt-011, operator_id: FMT-011, params: {master_stream: state}}
+  - {instance_id: fmt-012, operator_id: FMT-012, params: {master_stream: state, tolerance_ms: {video_cam_high: 50.0}}}
+  - {instance_id: fmt-007, operator_id: FMT-007, params: {signals: [endpose_left, endpose_right]}}
+  - {instance_id: fmt-013, operator_id: FMT-013, params: {signals: [action]}}
+  - {instance_id: fmt-014, operator_id: FMT-014, params: {action_keys: [action]}}
+  - {instance_id: fmt-018, operator_id: FMT-018, params: {cameras: [cam_high]}}
+  - {instance_id: fmt-019, operator_id: FMT-019, params: {cameras: [cam_high]}}
+  - {instance_id: fmt-022, operator_id: FMT-022, params: {cameras: [cam_high]}}
+  - {instance_id: fmt-023, operator_id: FMT-023, params: {cameras: [cam_high]}}
+  - {instance_id: fmt-024, operator_id: FMT-024, params: {cameras: [cam_high]}}
+  - {instance_id: vid-002, operator_id: VID-002, params: {cameras: [cam_high]}}
+  - {instance_id: fmt-025, operator_id: FMT-025, required: false}
+  - {instance_id: fmt-026, operator_id: FMT-026, required: false}
+  - {instance_id: fmt-027, operator_id: FMT-027, required: false}
+  - {instance_id: fmt-029, operator_id: FMT-029, required: false}
+  - {instance_id: fmt-030, operator_id: FMT-030, required: false}
+  - {instance_id: fmt-031, operator_id: FMT-031, required: false}
+  - {instance_id: fmt-032, operator_id: FMT-032, required: false}
+  - {instance_id: fmt-017, operator_id: FMT-017}
+  - {instance_id: fmt-034, operator_id: FMT-034}
+  - {instance_id: flt-001, operator_id: FLT-001}
+  - {instance_id: flt-002, operator_id: FLT-002, params: {camera: cam_high}}
+  - {instance_id: flt-004, operator_id: FLT-004}
+  - {instance_id: flt-007, operator_id: FLT-007}
+  - {instance_id: cam-001, operator_id: CAM-001, params: {cameras: [cam_high]}}
+  - {instance_id: cam-002, operator_id: CAM-002, params: {cameras: [cam_high]}}
+  - {instance_id: cam-003, operator_id: CAM-003, params: {cameras: [cam_high]}}
+  - {instance_id: task-001, operator_id: TASK-001}
+  - {instance_id: ext-006, operator_id: EXT-006, params: {grippers: {left: gripper_left, right: gripper_right}}}
+  - {instance_id: ext-007, operator_id: EXT-007, params: {channels: [{signal: qpos_left, kind: joint}, {signal: qpos_right, kind: joint}]}}
+  - {instance_id: ext-008, operator_id: EXT-008, params: {grippers: {left: gripper_left, right: gripper_right}}}
+  - {instance_id: ext-009, operator_id: EXT-009, params: {pose_signals: [endpose_left, endpose_right], envelope: {position_min: [-5.0, -5.0, -5.0], position_max: [5.0, 5.0, 5.0], scope: sanity}, envelope_id: suite-default-sanity-5m}}
+  - {instance_id: ext-014, operator_id: EXT-014, params: {cameras: [cam_high]}}
+  - {instance_id: ext-015, operator_id: EXT-015, params: {cameras: [cam_high]}}
+  - {instance_id: ext-019, operator_id: EXT-019, params: {cameras: [cam_high]}}
+  - {instance_id: ext-020, operator_id: EXT-020}
+  - {instance_id: ext-022, operator_id: EXT-022, params: {signals: [qpos_left, qpos_right]}}
+  - {instance_id: ext-026, operator_id: EXT-026, params: {expected_hz: {state: 30.0}}}
+  - {instance_id: ext-027, operator_id: EXT-027, params: {streams: [state, video_cam_high]}}
+  - {instance_id: ext-030, operator_id: EXT-030}
+  - {instance_id: ext-040, operator_id: EXT-040, params: {cameras: [cam_high]}}
+  - {instance_id: ext-043, operator_id: EXT-043, params: {cameras: [cam_high]}}
+  - {instance_id: ext-044, operator_id: EXT-044, params: {cameras: [cam_high]}}
+  - {instance_id: ext-050, operator_id: EXT-050}
+  - {instance_id: ext-053, operator_id: EXT-053, params: {required_fields: [episode_id, instruction]}}
+  - {instance_id: ext-054, operator_id: EXT-054, params: {required_assets: [meta.json, state.pt]}}
+  - {instance_id: ext-055, operator_id: EXT-055, params: {cameras: [cam_high]}}
+  - {instance_id: ext-062, operator_id: EXT-062, params: {cameras: [cam_high]}}
+  - {instance_id: biz-instruction-slice-mask, operator_id: BIZ-INSTRUCTION-SLICE-MASK, params: {reference_signal: endpose_left, masked_instructions: [idle]}}
+  - {instance_id: biz-xyz-distribution, operator_id: BIZ-XYZ-DISTRIBUTION, params: {signals: [endpose_left, endpose_right]}}

@@ -1,0 +1,225 @@
+profile_id: dual_arm_lerobot_v3
+version: '1'
+description: LeRobot v3 export of the frame-aligned dual-arm layout.
+notes: CAM-001 uses dataset-specific empirical screening limits in OpenCV order [k1,
+  k2, p1, p2, k3]. Each dimensionless limit is derived from empirical calibration
+  observations across multiple rigs with a safety margin, rounded upward.
+input:
+  source_format: lerobot
+params:
+  BIZ-INSTRUCTION-SLICE-MASK:
+    reference_signal: observation.state
+  BIZ-XYZ-DISTRIBUTION:
+    signals:
+    - observation.eef.left
+    - observation.eef.right
+  CAM-001:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+    distortion_bounds:
+      opencv_brown_conrady:
+        max_abs:
+        - 0.11
+        - 0.15
+        - 0.0015
+        - 0.0018
+        - 0.06
+  CAM-002:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  CAM-003:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  EXT-006:
+    grippers:
+      observation.state.left_gripper: observation.state.left_gripper
+      observation.state.right_gripper: observation.state.right_gripper
+  EXT-007:
+    channels:
+    - signal: observation.state.left_arm_joints
+      kind: joint
+    - signal: observation.state.right_arm_joints
+      kind: joint
+    - signal: observation.state.torso_joints
+      kind: joint
+    - signal: observation.eef.left
+      kind: pose
+      layout: xyz_rot6d
+    - signal: observation.eef.right
+      kind: pose
+      layout: xyz_rot6d
+    pose_layout: xyz_quat_xyzw
+  EXT-008:
+    grippers:
+      observation.state.left_gripper: observation.state.left_gripper
+      observation.state.right_gripper: observation.state.right_gripper
+  EXT-009:
+    pose_signals:
+    - observation.eef.left
+    - observation.eef.right
+    pose_layout: xyz_rot6d
+  VID-002:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  EXT-014:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  EXT-015:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  EXT-019:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  FMT-012:
+    master_stream: state
+    tolerance_ms: {video_cam_high: 50.0, video_cam_left_wrist: 50.0, video_cam_right_wrist: 50.0}
+  EXT-022:
+    signals:
+    - observation.state
+    timeline_id: state
+  EXT-027:
+    streams:
+    - state
+    - video_cam_high
+    - video_cam_left_wrist
+    - video_cam_right_wrist
+  EXT-040:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  EXT-043:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  EXT-044:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  EXT-054:
+    required_assets:
+    - meta.json
+    - state.pt
+    - cam_high.mp4
+    - cam_left_wrist.mp4
+    - cam_right_wrist.mp4
+  EXT-055:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  EXT-062:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  FLT-001:
+    required_signals:
+    - observation.state
+    required_cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+    required_videos:
+    - cam_high.mp4
+    - cam_left_wrist.mp4
+    - cam_right_wrist.mp4
+    required_json_files:
+    - instructions.json
+  FLT-002:
+    reference_signal: observation.state
+  FLT-004:
+    signals:
+    - observation.state
+    infer_signal_scales: true
+  FLT-007:
+    max_distance: 2.83
+    signal: observation.eef.left
+  FMT-007:
+    signals:
+    - observation.eef.left
+    - observation.eef.right
+    layout: rot6d
+    quat_order: xyzw
+  FMT-013:
+    supported_action_dimensions:
+    - 25
+  FMT-018:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  FMT-019:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  FMT-022:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  FMT-023:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  FMT-024:
+    cameras:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+  FMT-025:
+    instruction_keys:
+    - coarse_en
+    - medium_en
+    - fine_en
+  FMT-026:
+    instruction_keys:
+    - coarse_en
+    - medium_en
+    - fine_en
+  FMT-027:
+    instruction_keys:
+    - coarse_en
+    - medium_en
+    - fine_en
+  FMT-029:
+    instruction_keys:
+    - coarse_en
+    - medium_en
+    - fine_en
+    reference_camera: cam_high
+  FMT-030:
+    instruction_keys:
+    - coarse_en
+    - medium_en
+    - fine_en
+    reference_camera: cam_high
+  FMT-031:
+    instruction_keys:
+    - coarse_en
+    - medium_en
+    - fine_en
+    reference_camera: cam_high
+  FMT-032:
+    instruction_keys:
+    - coarse_en
+    - medium_en
+    - fine_en

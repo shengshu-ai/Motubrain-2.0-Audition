@@ -1,0 +1,8 @@
+# Copyright 2026 Shengshu Technology
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+
+"""Stable reason codes of the converted video artifact audits."""
+
+FMT_IMAGE_TRANSFORM_EMPTY_CROP = "FMT_IMAGE_TRANSFORM_EMPTY_CROP"
+FMT_GRAPH_TARGET_MISMATCH = "FMT_GRAPH_TARGET_MISMATCH"
+FMT_VIDEO_ARTIFACT_ZERO_FRAMES = "FMT_VIDEO_ARTIFACT_ZERO_FRAMES"

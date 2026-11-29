@@ -1,0 +1,14 @@
+# Copyright 2026 Shengshu Technology
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+
+"""Reason codes reported by the camera geometry operators."""
+
+# CAM-002: horizontal field of view.
+FOV_OUT_OF_BOUNDS = "FOV_OUT_OF_BOUNDS"
+NON_FINITE_INTRINSIC = "NON_FINITE_INTRINSIC"
+FOCAL_NON_POSITIVE = "FOCAL_NON_POSITIVE"
+
+# CAM-003: extrinsic rigidity and mounting distance.
+EXTRINSIC_RIGID_INVALID = "EXTRINSIC_RIGID_INVALID"
+EXTRINSIC_SHAPE_INVALID = "EXTRINSIC_SHAPE_INVALID"
+MOUNTING_DISTANCE_EXCEEDED = "MOUNTING_DISTANCE_EXCEEDED"

@@ -1,0 +1,267 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ss-audition"
+dynamic = ["version"]
+description = "Pluggable data quality checks for embodied and world-model datasets (LeRobot v2/v3, MCAP, MBDF)."
+readme = "README.md"
+license = "CC-BY-NC-SA-4.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+authors = [
+    { name = "Motubrain Team", email = "motubrain@shengshu.ai" },
+]
+maintainers = [
+    { name = "Motubrain Team", email = "motubrain@shengshu.ai" },
+]
+keywords = [
+    "quality-control",
+    "embodied-ai",
+    "world-model",
+    "lerobot",
+    "mcap",
+    "dataset",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+dependencies = [
+    "av>=12",
+    "mcap>=1.2",
+    "mcap-protobuf-support>=0.5",
+    "mcap-ros2-support>=0.5",
+    "numpy>=1.26",
+    "pyarrow>=15",
+    "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+# MBDF, the converted view, stores its signals as torch `.pt` files, so
+# conversion (`mode=full` / `mode=format`) and every check on converted data
+# need this extra. Only the source-format checks that run before conversion
+# work without it.
+torch = ["torch>=2.2"]
+dev = [
+    "build>=1",
+    "mypy>=1.16,<2",
+    "pre-commit>=3",
+    "pytest>=8",
+    "pytest-cov>=6",
+    "ruff>=0.16",
+    "torch>=2.2",
+    "types-PyYAML",
+]
+
+[project.urls]
+Homepage = "https://shengshu-ai.github.io/Motubrain-2-data/#/data-strength"
+Repository = "https://github.com/shengshu-ai/Motubrain-2.0-Audition"
+Issues = "https://github.com/shengshu-ai/Motubrain-2.0-Audition/issues"
+Website = "https://www.motubrain.com/"
+"Motubrain 2.0" = "https://github.com/shengshu-ai/Motubrain-2.0"
+
+[project.scripts]
+audition = "audition.cli:main"
+
+[project.entry-points."audition.operators"]
+biz_instruction_slice_mask = "audition.operators.biz_instruction_slice_mask.check:InstructionSliceMaskCheck"
+biz_xyz_distribution = "audition.operators.biz_xyz_distribution.check:XyzDistributionCheck"
+cam001 = "audition.operators.cam_intrinsics.check:CameraIntrinsicValidityCheck"
+cam002 = "audition.operators.cam_geometry.cam002:CameraFovCheck"
+cam003 = "audition.operators.cam_geometry.cam003:CameraExtrinsicValidityCheck"
+cfg001 = "audition.operators.cfg.cfg001:ConcurrencyCacheParamCheck"
+cfg002 = "audition.operators.cfg.cfg002:ConfigReferenceTypeCheck"
+cfg003 = "audition.operators.cfg.cfg003:SourceLocationFormatCheck"
+ext006 = "audition.operators.ext_motion.ext006:GripperRecordingMissingCheck"
+ext007 = "audition.operators.ext_motion.ext007:MotionDerivativeCheck"
+ext008 = "audition.operators.ext_motion.ext008:GripperSpikeRangeCheck"
+ext009 = "audition.operators.ext_motion.ext009:EndEffectorEnvelopeCheck"
+ext014 = "audition.operators.ext_video.ext014_freeze:VideoFreezeCheck"
+ext015 = "audition.operators.ext_video.ext015_cadence:FrameCadenceCheck"
+ext019 = "audition.operators.ext_video.ext019_low_visibility:LowVisibilityRunCheck"
+ext020 = "audition.operators.ext_task.ext020:TaskTextContractCheck"
+ext022 = "audition.operators.ext_task.ext022:IdleBoundaryCheck"
+ext026 = "audition.operators.ext_timeline.ext026:ActualSamplingFrequencyCheck"
+ext027 = "audition.operators.ext_timeline.ext027:MultiStreamCoverageCheck"
+ext030 = "audition.operators.ext_numeric.check:FullSignalFinitenessCheck"
+ext040 = "audition.operators.ext_video.ext040_brightness:BrightnessRangeCheck"
+ext043 = "audition.operators.ext_video.ext043_flicker_color:FlickerColorCastCheck"
+ext044 = "audition.operators.ext_video.ext044_bitrate:BitrateVolumeCheck"
+ext050 = "audition.operators.ext_container.check:McapContainerIntegrityCheck"
+"ext050-mbdf" = "audition.operators.fmt_structure.mbdf:ContainerCheck"
+"ext050-lerobot" = "audition.operators.fmt_lerobot.ext050:LerobotContainerIntegrityCheck"
+ext053 = "audition.operators.ext_structure.ext053:MetadataFieldCompletenessCheck"
+ext054 = "audition.operators.ext_structure.ext054:RequiredAssetManifestCheck"
+ext055 = "audition.operators.ext_structure.ext055:CaptureBaselineCheck"
+ext062 = "audition.operators.ext_camera.ext062:ResolutionConsistencyCheck"
+flt001 = "audition.operators.flt_assets.check:AssetIntegrityCheck"
+flt002 = "audition.operators.flt_video.flt002_video_length_match:VideoLengthMatchCheck"
+flt004 = "audition.operators.flt_motion.flt004:StaticFramesCheck"
+flt007 = "audition.operators.flt_motion.flt007:CameraOriginDistanceCheck"
+fmt001 = "audition.operators.fmt_structure.fmt001:MetadataSourceMatchCheck"
+"fmt001-mbdf" = "audition.operators.fmt_structure.mbdf:SourceMatchCheck"
+"fmt001-lerobot" = "audition.operators.fmt_lerobot.fmt001:LerobotSourceMatchCheck"
+fmt002 = "audition.operators.fmt_structure.fmt002:EpisodeMatchUniquenessCheck"
+fmt005 = "audition.operators.fmt_timeline.fmt005:SegmentIntervalValidityCheck"
+fmt006 = "audition.operators.fmt_structure.fmt006:SourceLengthShapeCheck"
+"fmt006-mbdf" = "audition.operators.fmt_structure.mbdf:FrameAxisCheck"
+"fmt006-lerobot" = "audition.operators.fmt_lerobot.fmt006:LerobotLengthShapeCheck"
+fmt007 = "audition.operators.fmt_action.fmt007:RawPoseShapeTimelineCheck"
+fmt008 = "audition.operators.fmt_structure.fmt008:EncodedVideoPacketCheck"
+"fmt008-mbdf" = "audition.operators.fmt_structure.mbdf:VideoPacketCheck"
+"fmt008-lerobot" = "audition.operators.fmt_lerobot.fmt008:LerobotVideoPacketCheck"
+fmt009 = "audition.operators.fmt_timeline.fmt009:TimestampAlignmentInputCheck"
+fmt010 = "audition.operators.fmt_timeline.fmt010:TimestampMonotonicityCheck"
+"fmt010-lerobot" = "audition.operators.fmt_lerobot.fmt010:LerobotTimestampMonotonicityCheck"
+fmt011 = "audition.operators.fmt_timeline.fmt011:MultiSourceCommonTimeRangeCheck"
+fmt012 = "audition.operators.fmt_timeline.fmt012:AlignmentToleranceInteriorGapCheck"
+fmt013 = "audition.operators.fmt_timeline.fmt013:InterpolationConvertibilityCheck"
+fmt014 = "audition.operators.fmt_action.fmt014:ActionSourceDimensionCheck"
+fmt017 = "audition.operators.fmt_artifact.fmt017:PtKeyUniquenessAudit"
+fmt018 = "audition.operators.fmt_camera.fmt018:IntrinsicConstructibilityCheck"
+fmt019 = "audition.operators.fmt_camera.fmt019:ExtrinsicConstructibilityCheck"
+fmt022 = "audition.operators.fmt_video.fmt022:ImageTransformCropAudit"
+fmt023 = "audition.operators.fmt_video.fmt023:VideoGraphEofConsistencyAudit"
+fmt024 = "audition.operators.fmt_video.fmt024:VideoArtifactFrameAlignmentAudit"
+fmt025 = "audition.operators.fmt_instruction.fmt025:InstructionStructureCheck"
+fmt026 = "audition.operators.fmt_instruction.fmt026:InstructionBoundaryDeducibilityCheck"
+fmt027 = "audition.operators.fmt_instruction.fmt027:InstructionFrameIntegerCastCheck"
+fmt029 = "audition.operators.fmt_instruction.fmt029:InstructionIntervalOrderingCheck"
+fmt030 = "audition.operators.fmt_instruction.fmt030:InstructionContinuousCoverageCheck"
+fmt031 = "audition.operators.fmt_instruction.fmt031:InstructionFinalFrameAlignmentCheck"
+fmt032 = "audition.operators.fmt_instruction.fmt032:InstructionPreWriteValidationCheck"
+fmt034 = "audition.operators.fmt_artifact.fmt034:WrittenArtifactExistenceAudit"
+task001 = "audition.operators.task.task001:TaskTextValidityCheck"
+
+vid002 = "audition.operators.ext_video.vid002_frame_exposure:FrameExposureCheck"
+
+[project.entry-points."audition.converters"]
+"lerobot-to-mbdf" = "audition.converters.lerobot.converter:LerobotConverter"
+"mcap-to-mbdf" = "audition.converters.mcap.converter:McapConverter"
+
+[project.entry-points."audition.suites"]
+all = "audition.suites.suite_all:load_bundle"
+base = "audition.suites.suite_base:load_bundle"
+
+[tool.hatch.version]
+path = "src/audition/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/audition"]
+# Synthetic LeRobot datasets are test support; the sdist still ships them.
+exclude = ["src/audition/converters/lerobot/lerobot_fixtures.py"]
+
+[tool.hatch.build.targets.sdist]
+# Whitelist: only ship what the public release needs.
+only-include = [
+    "src",
+    "tests",
+    "tools/build_local_release.sh",
+    "tools/check_catalog.py",
+    "tools/check_style.py",
+    "tools/smoke_wheel.sh",
+    "docs/assets",
+    "docs/architecture.md",
+    "docs/world_model_data_quality_specification.en.md",
+    "docs/世界模型数据质量标准规范.md",
+    "catalog.yaml",
+    "CHANGELOG.md",
+    "CITATION.cff",
+    "CODE_OF_CONDUCT.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "SECURITY.md",
+    "THIRD_PARTY.md",
+]
+exclude = ["__pycache__", "*.pyc", ".DS_Store"]
+
+[tool.mypy]
+files = [
+    "src/audition/protocols.py",
+    "src/audition/reporting.py",
+    "src/audition/status.py",
+    "src/audition/quality/api.py",
+    "src/audition/quality/runner.py",
+    "src/audition/quality/chain.py",
+    "src/audition/dataview.py",
+    "src/audition/formats/mbdf/native.py",
+    "src/audition/tools/video_packets.py",
+    "src/audition/operators/fmt_structure/mbdf.py",
+    "src/audition/quality/registry.py",
+    "src/audition/quality/missing_policy.py",
+]
+follow_imports = "silent"
+disallow_untyped_defs = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "slow: long-running real-data or full-suite checks (deselect with -m 'not slow')",
+]
+
+[tool.ruff]
+line-length = 80
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.ruff.lint]
+# Google Python Style Guide: pycodestyle/pyflakes, import order, naming,
+# Google-convention docstrings, absolute imports and common bug patterns.
+select = [
+    "A",    # builtin shadowing
+    "B",    # bugbear
+    "BLE",  # blind except
+    "C4",   # comprehensions
+    "D",    # docstrings
+    "E",    # pycodestyle errors
+    "F",    # pyflakes
+    "G",    # logging format
+    "I",    # import order
+    "N",    # naming
+    "PLC",  # pylint conventions
+    "PLE",  # pylint errors
+    "PLW",  # pylint warnings
+    "RET",  # return statements
+    "SIM",  # simplifications
+    "TID",  # absolute imports
+    "UP",   # modern syntax
+    "W",    # pycodestyle warnings
+]
+ignore = [
+    "D105",    # magic methods need no docstring
+    "D107",    # __init__ is documented in the class docstring
+    "PLC0415", # deferred imports keep optional dependencies optional
+    "PLW2901", # loop variable reassignment is used deliberately
+    "SIM108",  # ternaries are not always clearer
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.isort]
+force-single-line = true
+force-sort-within-sections = true
+known-first-party = ["audition"]
+single-line-exclusions = ["typing", "collections.abc"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D", "N802", "N803", "N806", "PLW0603"]

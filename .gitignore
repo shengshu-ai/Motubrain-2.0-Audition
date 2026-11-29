@@ -1,0 +1,32 @@
+.DS_Store
+.idea/
+.vscode/
+*.swp
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.pip-cache/
+reports/
+report/
+docs/quality/
+dist/
+build/
+*.egg-info/
+video/
+
+# local agent scratch (worktrees, plans)
+.claude/
+.superpowers/
+
+# local private-name list for tools/check_style.py
+.private-names
+
+# local build output
+dist-local/
+
+# Local type and coverage reports
+.mypy_cache/
+.coverage
+.coverage.*
